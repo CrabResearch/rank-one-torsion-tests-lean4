@@ -1,0 +1,23 @@
+name = "rank_one_torsion_tests"
+version = "0.1.0"
+defaultTargets = ["RankOneTorsion", "ProofsRankOneTorsion"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "RankOneTorsion"
+weakLeanArgs = ["--trust=0"]
+
+[[lean_lib]]
+name = "ProofsRankOneTorsion"
+roots = ["Proofs.RankOneTorsion"]
+globs = ["Proofs.RankOneTorsion.+"]
+weakLeanArgs = ["--trust=0"]
